@@ -81,6 +81,12 @@
     font-weight:300;
   }
   .hero .tagline b{color:var(--ink); font-weight:500;}
+  .hero-photo{
+    margin-top:30px; width:100%; aspect-ratio:1/1; border-radius:6px;
+    object-fit:cover; display:block;
+    border:1px solid var(--border);
+    box-shadow:0 20px 50px -20px rgba(0,0,0,0.6);
+  }
   .cta-row{
     margin-top:30px; display:flex; flex-direction:column; gap:10px; align-items:center;
   }
@@ -128,6 +134,15 @@
     margin-bottom:10px;
   }
   .quote-card p{color:var(--ink-dim); font-size:0.92rem;}
+
+  .mood-photo{
+    margin-top:28px; width:100%; aspect-ratio:4/3; border-radius:4px;
+    object-fit:cover; object-position:center 30%; display:block;
+    border:1px solid var(--border);
+  }
+  .mood-caption{
+    margin-top:10px; font-size:0.8rem; color:var(--ink-faint); text-align:center;
+  }
 
   .feature-grid{
     margin-top:28px; display:grid; gap:14px;
@@ -275,6 +290,7 @@
   <div class="wrap">
     <img class="logo-mark" src="logo.png" alt="1미터마술 로고">
     <p class="tagline">군산 골목 안쪽, 숨겨진 비밀의 방<br><b>국내 정상급 마술사가 펼치는 초근접(Close-up) 마술공연</b></p>
+    <img class="hero-photo" src="poster1.jpg" alt="관객과 손을 맞잡고 마술을 선보이는 1미터마술 공연 장면">
     <div class="cta-row">
       <a class="btn btn-primary" href="https://booking.naver.com/booking/12/bizes/702127">네이버 예약하기</a>
       <a class="btn btn-ghost" href="https://www.instagram.com/1m_magic_show/">Instagram @1m_magic_show</a>
@@ -297,6 +313,9 @@
         전국 10,000여 명이 이 오래된 골목을 찾아, 마술의 신비 속으로 걸어 들어갔습니다.
       </p>
     </div>
+
+    <img class="mood-photo" src="poster2.jpg" alt="관객과 가까이에서 웃으며 마술을 진행하는 마술사">
+    <p class="mood-caption">바로 눈앞, 숨소리가 들리는 거리에서 펼쳐지는 공연</p>
 
     <div class="feature-grid">
       <div class="feature-card">
