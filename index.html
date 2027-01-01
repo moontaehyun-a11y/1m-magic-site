@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1미터마술공연 - 군산</title>
+<meta name="claude:search" content="군산 초근접 마술공연 '1미터마술'의 모바일 홈페이지. 브랜드 소개, 출연 마술사 3인 소개, 네이버 예약 연결, 오시는길(지도)을 담은 다크·골드 톤의 단일 스크롤 랜딩페이지. 공연 안내 브로셔이자 예약 유도 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15100e;
+    --bg-elevated:#1f1713;
+    --bg-card:#241b17;
+    --ink:#f2e9dd;
+    --ink-dim:#b7a897;
+    --ink-faint:#8a7a68;
+    --gold:#c9a24a;
+    --gold-soft:#e3c884;
+    --wine:#6e2338;
+    --wine-soft:#8a3349;
+    --border:#38291f;
+    --font-display:'Noto Serif KR', serif;
+    --font-body:'Noto Sans KR', sans-serif;
+    /* layout: single-column scroll, sticky anchor nav, hero + 4 sections + footer */
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--font-display); text-wrap:balance; margin:0;}
+  p{margin:0;}
+  a{color:var(--gold-soft);}
+  img{max-width:100%;}
+
+  .wrap{max-width:560px; margin:0 auto; padding:0 20px;}
+
+  /* ---------- nav ---------- */
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(21,16,14,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.topnav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:12px; padding-bottom:12px;
+  }
+  .brandmark{
+    font-family:var(--font-display); font-weight:700; font-size:1.05rem;
+    color:var(--gold-soft); letter-spacing:0.02em;
+    text-decoration:none;
+  }
+  .navlinks{display:flex; gap:14px; font-size:0.82rem;}
+  .navlinks a{color:var(--ink-dim); text-decoration:none; white-space:nowrap;}
+  .navlinks a:hover{color:var(--gold-soft);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:48px 0 44px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,162,74,0.14), transparent 70%),
+      var(--bg);
+    border-bottom:1px solid var(--border);
+  }
+  .hero .logo-mark{
+    width:min(72vw, 300px);
+    margin:0 auto;
+    display:block;
+  }
+  .hero .tagline{
+    margin-top:18px; font-size:0.98rem; color:var(--ink-dim);
+    font-weight:300;
+  }
+  .hero .tagline b{color:var(--ink); font-weight:500;}
+  .cta-row{
+    margin-top:30px; display:flex; flex-direction:column; gap:10px; align-items:center;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 28px; border-radius:2px;
+    font-family:var(--font-body); font-size:0.95rem; font-weight:500;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{
+    background:linear-gradient(180deg, var(--gold-soft), var(--gold));
+    color:#1a1410; font-weight:700;
+    min-width:240px;
+  }
+  .btn-ghost{
+    background:transparent; border-color:var(--border); color:var(--ink-dim);
+    min-width:240px; font-size:0.85rem;
+  }
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+  /* ---------- section shell ---------- */
+  section{padding:52px 0; border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:none;}
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.18em; color:var(--wine-soft);
+    text-transform:uppercase; font-weight:500;
+  }
+  .sec-title{
+    margin-top:8px; font-size:1.7rem; color:var(--ink); font-weight:700;
+  }
+  .sec-lead{
+    margin-top:14px; color:var(--ink-dim); font-size:0.96rem;
+  }
+
+  /* ---------- intro ---------- */
+  .quote-card{
+    margin-top:28px; padding:26px 22px; background:var(--bg-card);
+    border:1px solid var(--border); border-left:3px solid var(--gold);
+    border-radius:2px;
+  }
+  .quote-card .q-label{
+    font-family:var(--font-display); font-size:1.15rem; color:var(--gold-soft); font-weight:700;
+    margin-bottom:10px;
+  }
+  .quote-card p{color:var(--ink-dim); font-size:0.92rem;}
+
+  .feature-grid{
+    margin-top:28px; display:grid; gap:14px;
+  }
+  .feature-card{
+    padding:22px; background:var(--bg-elevated); border:1px solid var(--border);
+    border-radius:4px;
+  }
+  .feature-card .ficon{
+    width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(201,162,74,0.12); color:var(--gold-soft);
+    font-family:var(--font-display); font-size:1.1rem; margin-bottom:12px;
+  }
+  .feature-card h3{font-size:1.05rem; color:var(--ink); font-weight:700;}
+  .feature-card p{margin-top:8px; font-size:0.88rem; color:var(--ink-dim);}
+
+  .synopsis{
+    margin-top:30px; padding:30px 24px;
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    text-align:center;
+  }
+  .synopsis .syn-label{
+    font-size:0.75rem; letter-spacing:0.3em; color:var(--ink-faint); text-transform:uppercase;
+  }
+  .synopsis p{
+    margin-top:16px; font-family:var(--font-display); font-size:1.05rem;
+    color:var(--ink); line-height:2; font-style:italic;
+  }
+
+  .badge-row{
+    margin-top:30px; display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .badge{
+    padding:9px 14px; border:1px solid var(--border); border-radius:999px;
+    font-size:0.78rem; color:var(--ink-dim); background:var(--bg-elevated);
+  }
+  .badge b{color:var(--gold-soft); font-weight:700;}
+
+  /* ---------- magicians ---------- */
+  .mag-card{
+    margin-top:18px; padding:24px; background:var(--bg-elevated);
+    border:1px solid var(--border); border-radius:4px;
+    position:relative; overflow:hidden;
+  }
+  .mag-card::before{
+    content:attr(data-suit);
+    position:absolute; top:-18px; right:-6px;
+    font-size:5rem; color:var(--wine); opacity:0.18;
+    font-family:var(--font-display);
+  }
+  .mag-photo{
+    width:100%; aspect-ratio:4/3; border-radius:4px;
+    object-fit:cover; object-position:center 20%;
+    border:1px solid var(--border); margin-bottom:16px;
+    display:block;
+  }
+  .mag-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .mag-head .mag-label{font-size:0.72rem; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;}
+  .mag-name{font-family:var(--font-display); font-size:1.5rem; color:var(--gold-soft); font-weight:700;}
+  .mag-role{margin-top:4px; font-size:0.9rem; color:var(--ink); font-weight:500;}
+  .mag-awards{
+    margin-top:16px; padding-top:16px; border-top:1px solid var(--border);
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .mag-awards .aw{
+    display:flex; gap:10px; font-size:0.85rem; color:var(--ink-dim);
+  }
+  .mag-awards .aw .yr{color:var(--gold-soft); font-weight:700; min-width:40px; flex-shrink:0;}
+
+  /* ---------- booking ---------- */
+  .info-list{margin-top:24px; display:flex; flex-direction:column; gap:14px;}
+  .info-item{
+    display:flex; gap:12px; padding:16px; background:var(--bg-card);
+    border:1px solid var(--border); border-radius:4px;
+  }
+  .info-item .dot{
+    width:6px; height:6px; border-radius:50%; background:var(--gold);
+    margin-top:8px; flex-shrink:0;
+  }
+  .info-item p{font-size:0.88rem; color:var(--ink-dim);}
+  .info-item p b{color:var(--ink); font-weight:500;}
+
+  .notice-box{
+    margin-top:24px; padding:20px; border:1px dashed var(--border);
+    border-radius:4px; background:rgba(201,162,74,0.04);
+  }
+  .notice-box h3{font-size:0.95rem; color:var(--gold-soft); font-weight:700;}
+  .notice-box ol{margin:12px 0 0; padding-left:1.2em; color:var(--ink-dim); font-size:0.85rem; display:flex; flex-direction:column; gap:8px;}
+
+  .booking-cta{
+    margin-top:30px; padding:28px 22px; text-align:center;
+    background:linear-gradient(180deg, var(--bg-card), var(--bg-elevated));
+    border:1px solid var(--border); border-radius:4px;
+  }
+  .booking-cta p{font-size:0.86rem; color:var(--ink-dim); margin-bottom:18px;}
+
+  /* ---------- location ---------- */
+  .addr-card{
+    margin-top:24px; padding:22px; background:var(--bg-card);
+    border:1px solid var(--border); border-radius:4px;
+  }
+  .addr-row{display:flex; gap:10px; font-size:0.88rem; color:var(--ink-dim); padding:6px 0;}
+  .addr-row .addr-label{
+    flex-shrink:0; width:52px; color:var(--ink-faint); font-size:0.78rem;
+    padding-top:2px;
+  }
+  .addr-row b{color:var(--ink); font-weight:500;}
+  .map-btns{margin-top:18px; display:flex; gap:10px;}
+  .map-btns a{
+    flex:1; text-align:center; padding:12px; border:1px solid var(--border);
+    border-radius:4px; font-size:0.82rem; color:var(--ink-dim); text-decoration:none;
+  }
+  .map-btns a:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+  /* ---------- footer ---------- */
+  footer{padding:40px 0 60px; text-align:center;}
+  footer .fmark{font-family:var(--font-display); color:var(--gold-soft); font-size:1.1rem; font-weight:700;}
+  footer p{margin-top:10px; font-size:0.8rem; color:var(--ink-faint);}
+  footer .flinks{margin-top:16px; display:flex; justify-content:center; gap:16px; font-size:0.82rem;}
+  footer .flinks a{color:var(--ink-dim); text-decoration:none;}
+  footer .flinks a:hover{color:var(--gold-soft);}
+
+  @media (max-width:380px){
+    .navlinks{gap:10px; font-size:0.76rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brandmark" href="#top">1미터마술</a>
+    <div class="navlinks">
+      <a href="#intro">소개</a>
+      <a href="#magicians">마술사</a>
+      <a href="#booking">예약</a>
+      <a href="#location">오시는길</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="logo-mark" src="logo.png" alt="1미터마술 로고">
+    <p class="tagline">군산 골목 안쪽, 숨겨진 비밀의 방<br><b>국내 정상급 마술사가 펼치는 초근접(Close-up) 마술공연</b></p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://booking.naver.com/booking/12/bizes/702127">네이버 예약하기</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/1m_magic_show/">Instagram @1m_magic_show</a>
+    </div>
+  </div>
+</header>
+
+<section id="intro">
+  <div class="wrap">
+    <div class="eyebrow">Intro</div>
+    <h2 class="sec-title">1미터마술이란?</h2>
+    <p class="sec-lead">
+      손끝이 닿는 거리에서 펼쳐지는, 2014년부터 이어온 국내 최초의 초근접마술.
+    </p>
+
+    <div class="quote-card">
+      <div class="q-label">사랑을 부르는 마술주문</div>
+      <p>
+        숨소리가 들릴 만큼 가까운 무대.<br>
+        전국 10,000여 명이 이 오래된 골목을 찾아, 마술의 신비 속으로 걸어 들어갔습니다.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="ficon">◆</div>
+        <h3>소수를 위한 프리미엄 공연</h3>
+        <p>단 8명. 클로즈업매직을 가장 가까이서 즐기는, 단 하나의 무대입니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">◆</div>
+        <h3>함께 참여하는 마술</h3>
+        <p>보는 공연이 아니라, 손을 뻗어 직접 만지고 경험하는 공연입니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">◆</div>
+        <h3>군산, 언덕 위 마법의 방</h3>
+        <p>말랭이 마을, 언덕 위 작은 집. 문을 열면, 마술사가 당신을 기다립니다.</p>
+      </div>
+    </div>
+
+    <div class="synopsis">
+      <div class="syn-label">Synopsis</div>
+      <p>
+        오래된 달동네, 그 위에 걸린 신비한 달빛.<br>
+        숨소리가 느껴지는 아주 가까운 거리.<br>
+        당신은, 낯선 환상 속으로 걸어 들어갑니다.
+      </p>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge"><b>2014년</b>부터 이어온 오픈런, 현재 시즌4</span>
+      <span class="badge">국내 최초 <b>초근접마술 전용 공연장</b></span>
+      <span class="badge">마술분야 국내 최초 <b>크라우드펀딩 157%</b> 달성</span>
+      <span class="badge">문화체육관광부 <b>관광두레</b> 지역관광 콘텐츠 선정</span>
+    </div>
+  </div>
+</section>
+
+<section id="magicians">
+  <div class="wrap">
+    <div class="eyebrow">Magicians</div>
+    <h2 class="sec-title">오늘의 마술사</h2>
+    <p class="sec-lead">세 명의 전문 클로즈업 마술사가 돌아가며 무대에 오릅니다. 매 회차, 누구를 만나게 될지는 현장에서의 즐거움입니다.</p>
+
+    <div class="mag-card" data-suit="♠">
+      <img class="mag-photo" src="moontaehyun.jpg" alt="마술사 문태현">
+      <div class="mag-head">
+        <span class="mag-label">Magician</span>
+        <span class="mag-name">문태현</span>
+      </div>
+      <p class="mag-role">대한민국 최연소 3세대 마술사</p>
+      <div class="mag-awards">
+        <div class="aw"><span class="yr">2004</span><span>코리아컵 국제마술대회 2관왕</span></div>
+        <div class="aw"><span class="yr">2004</span><span>제4회 대한민국국제마술대회 2위</span></div>
+        <div class="aw"><span class="yr">2004</span><span>일본 SAM JAPAN 국제대회 3위</span></div>
+        <div class="aw"><span class="yr">2005</span><span>부산국제마술대회 최고의 손기술상</span></div>
+        <div class="aw"><span class="yr">2019</span><span>알마티 국제마술대회 1위</span></div>
+      </div>
+    </div>
+
+    <div class="mag-card" data-suit="♣">
+      <img class="mag-photo" src="parkseungryong.jpg" alt="마술사 박승룡">
+      <div class="mag-head">
+        <span class="mag-label">Magician</span>
+        <span class="mag-name">박승룡</span>
+      </div>
+      <p class="mag-role">정교함을 갖춘 클로즈업 마술사</p>
+      <div class="mag-awards">
+        <div class="aw"><span class="yr">2005</span><span>제1회 전국 마술경연대전 Close-up 부문 그랑프리</span></div>
+        <div class="aw"><span class="yr">2007</span><span>WOW Magic Close-up Competition 최우수상</span></div>
+        <div class="aw"><span class="yr">2007</span><span>Magic W RICK TOMAS Close-up Competition 우승</span></div>
+        <div class="aw"><span class="yr">2008</span><span>제3회 부산국제매직페스티벌 BIMF 시니어 클로즈업 3위</span></div>
+        <div class="aw"><span class="yr">2022</span><span>한국마술공모전 뉴노멀부문 우승, 통합 그랑프리(2관왕)</span></div>
+      </div>
+    </div>
+
+    <div class="mag-card" data-suit="♥">
+      <img class="mag-photo" src="handaesan.jpg" alt="마술사 한대산">
+      <div class="mag-head">
+        <span class="mag-label">Magician</span>
+        <span class="mag-name">한대산</span>
+      </div>
+      <p class="mag-role">마음을 자극하는 감성적인 마술사</p>
+      <div class="mag-awards">
+        <div class="aw"><span class="yr">2010</span><span>동아인재대학 마술학과 졸업</span></div>
+        <div class="aw"><span class="yr">2008</span><span>~2022 군산 'T.L.C' 칵테일바 전속 마술사</span></div>
+        <div class="aw"><span class="yr">2012</span><span>~2014 키즈카페 '어린왕자' 전속 마술사</span></div>
+        <div class="aw"><span class="yr">2022</span><span>~ 현 [1미터마술공연-군산] 마술사</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <div class="eyebrow">Booking</div>
+    <h2 class="sec-title">예약 및 문의</h2>
+    <p class="sec-lead">공연 회차·시간·요금은 예약 시점에 따라 달라질 수 있어 네이버 예약 페이지에서 가장 정확하게 확인하실 수 있습니다.</p>
+
+    <div class="info-list">
+      <div class="info-item">
+        <span class="dot"></span>
+        <p><b>10세 이상 관람가.</b> 어린이만을 위한 어린이 공연이 아니며, 최소 초등 고학년 수준의 문해력·이해력·집중력을 요합니다.</p>
+      </div>
+      <div class="info-item">
+        <span class="dot"></span>
+        <p>보호자를 동반하지 않는 미성년자 단독입장은 <b>고등학생 이상</b>부터 가능합니다.</p>
+      </div>
+      <div class="info-item">
+        <span class="dot"></span>
+        <p><b>8인 이상 단체관람 및 외부 출장공연</b> 가능. 공연 지정시간 외 원하는 날짜·시간도 협의 가능합니다.</p>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <h3>관람 전 안내사항</h3>
+      <ol>
+        <li>원활한 공연 진행을 위해 최소 10~15분 전 도착을 부탁드립니다. 지연 입장은 다른 관객분들의 흐름을 깨트릴 수 있어요. 일찍 오셔도 볼거리가 가득합니다.</li>
+        <li>일찍 오신 분들을 위한 대기 공간이 마련되어 있습니다.</li>
+        <li>지정 좌석은 없으며, 관람 인원에 맞춰 현장에서 배정됩니다.</li>
+      </ol>
+    </div>
+
+    <div class="booking-cta">
+      <p>월~목 평일에는 30분 미니쇼도 준비되어 있습니다.<br>자세한 일정은 예약 페이지를 확인해주세요.</p>
+      <a class="btn btn-primary" href="https://booking.naver.com/booking/12/bizes/702127">네이버 예약 바로가기</a>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <div class="eyebrow">Location</div>
+    <h2 class="sec-title">오시는길</h2>
+    <p class="sec-lead">군산 오래된 골목, 작은 언덕 위에 숨겨진 공연장입니다.</p>
+
+    <div class="addr-card">
+      <div class="addr-row">
+        <span class="addr-label">도로명</span>
+        <b>전북특별자치도 군산시 절골4길 14</b>
+      </div>
+      <div class="addr-row">
+        <span class="addr-label">지번</span>
+        <b>전북특별자치도 군산시 신흥동 15-96</b>
+      </div>
+      <div class="map-btns">
+        <a href="https://naver.me/FHl4cUqk">네이버 지도</a>
+        <a href="https://place.map.kakao.com/1156018626">카카오맵</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fmark">1미터마술</div>
+    <p>문팩토리매직 · 군산</p>
+    <div class="flinks">
+      <a href="https://www.instagram.com/1m_magic_show/">Instagram</a>
+      <a href="https://booking.naver.com/booking/12/bizes/702127">예약하기</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
